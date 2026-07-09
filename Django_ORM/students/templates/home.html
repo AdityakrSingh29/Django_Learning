@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+</head>
+<body>
+
+<h2>Student List</h2>
+
+
+{% comment %} all method in ORM {% endcomment %}
+
+{% comment %} {% for student in students %}
+
+<p>{{ student.name }} - {{ student.age }} - {{ student.city }}</p>
+
+
+{% endfor %} {% endcomment %}
+
+
+{% comment %} GET METHOD IN ORM {% endcomment %}
+
+{% comment %} <h2>{{ students.name }}</h2>
+<p>{{ students.age }}</p>
+<p>{{ students.city }}</p>  {% endcomment %}
+
+
+{% comment %} <h2>Bihar Students</h2>
+
+{% for student in students %}
+
+<p>{{ student.name }} - {{ student.age }}</p>
+
+{% endfor %} {% endcomment %}
+
+{% comment %} {% if student_exists %}
+
+<h2>Students Found</h2>
+
+{% else %}
+
+<h2>No Students Found</h2>
+
+{% endif %} {% endcomment %}
+
+<h2>Total Students : {{ total_students }}</h2>
+</body>
+</html>

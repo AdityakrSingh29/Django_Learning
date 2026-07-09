@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block  title%}{{title}}{% endblock  %}
+{% block  content %}
+    <h1>Hello {{user_name}}</h1>
+    {% if loggedin %}
+    {% for lang in languages  %}
+    <h3>{{forloop.counter}} . {{lang}}</h3>
+    {% endfor %}
+    {% else %}
+    <h3>Please Log In</h3>
+    {% endif %}
+    {% endblock  %}

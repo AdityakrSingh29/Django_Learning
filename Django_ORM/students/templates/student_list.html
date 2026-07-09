@@ -1,0 +1,11 @@
+<h2>Student List</h2>
+
+{% for student in students %}
+
+<p>
+    {{ student.name }} -
+    {{ student.age }} -
+    {{ student.city }}
+</p>
+
+{% endfor %}

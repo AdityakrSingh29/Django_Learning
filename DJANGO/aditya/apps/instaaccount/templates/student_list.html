@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body{
+        background-color: black;
+    }
+
+    .cards-container{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+        padding: 30px;
+    }
+
+    .card{
+        width: 18rem;
+        background: #1a1a1a !important;
+        color: white;
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,255,255,0.2);
+        transition: 0.3s;
+    }
+
+    .card:hover{
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0,255,255,0.5);
+    }
+
+    .card-img-top{
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .card-title{
+        color: cyan;
+    }
+
+    .card-subtitle,
+    .card-text{
+        color: #ddd !important;
+    }
+
+    .card-link{
+        color: cyan;
+        text-decoration: none;
+    }
+
+    .card-link:hover{
+        color: white;
+    }
+</style>
+
+<div class="cards-container">
+
+{% for student in students %}
+<div class="card">
+    <img src="{{ student.image.url }}" class="card-img-top" alt="{{ student.name }}">
+    <div class="card-body">
+        <h5 class="card-title">{{ student.name }}</h5>
+        <h6 class="card-subtitle mb-2">{{ student.age }}</h6>
+        <p class="card-text">{{ student.email }}</p>
+        <a href="#" class="card-link">{{ student.date_time }}</a><br>
+        <a href="{% url "update_student" student.id %}" class="card-link">Update</a>
+        <a href="{% url "delete_student" student.id %}" class="card-link">Delete</a>
+    </div>
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}
